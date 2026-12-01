@@ -159,3 +159,7 @@ input{font:inherit;font-size:18px;width:100%;min-height:54px;padding:10px 16px;b
 /* caracteres dentro de texto pequeño: más grandes para que el pinyin no se amontone */
 .know .zh,.curio .zh,.osub .zh,.ans .zh,.bubble .zh{font-size:1.45em}
 .know ruby,.curio ruby,.osub ruby,.ans ruby,.bubble ruby{margin:0 .06em}
+.spk.talking{animation:talk .6s ease-in-out infinite alternate}
+@keyframes talk{to{transform:scale(1.1);box-shadow:0 0 0 10px #3fb5ff33}}
+.audiohint{text-align:center;color:var(--mute);font-size:14px;margin:-8px 0 14px}
+@media(prefers-reduced-motion:reduce){.spk.talking{animation:none;outline:4px solid #3fb5ff55}}

@@ -74,7 +74,32 @@ function countUp(el, to, ms = 900) { if (!el) return; const t0 = performance.now
 let zhVoice = null;
 function loadVoices() { try { zhVoice = speechSynthesis.getVoices().find(v => /^zh(-|_)?(CN|Hans)?/i.test(v.lang)) || speechSynthesis.getVoices().find(v => /^zh/i.test(v.lang)) || null } catch (e) { } }
 try { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices } catch (e) { }
-function say(t, rate = .8) { try { const u = new SpeechSynthesisUtterance(t); u.lang = 'zh-CN'; if (zhVoice) u.voice = zhVoice; u.rate = rate; speechSynthesis.cancel(); speechSynthesis.speak(u) } catch (e) { } }
+// Audio en móvil: los navegadores solo dejan hablar justo después de un toque del usuario.
+// Por eso: (1) se "desbloquea" la voz con el primer toque, (2) el audio de cada ejercicio se lanza
+// dentro del mismo toque que abre el ejercicio (sin setTimeout), (3) se evita el fallo de Chrome Android
+// que se "traga" la frase si se llama a cancel() y speak() seguidos, y (4) se guarda la frase en una
+// variable global para que el navegador no la borre antes de tiempo.
+let utter = null, unlocked = false, speakTimer = null;
+function unlockVoice() {
+  if (unlocked) return; unlocked = true;
+  try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; u.lang = 'zh-CN'; speechSynthesis.speak(u) } catch (e) { }
+}
+addEventListener('pointerdown', unlockVoice, { once: true, capture: true });
+addEventListener('keydown', unlockVoice, { once: true, capture: true });
+function say(t, rate = .8) {
+  try {
+    const ss = speechSynthesis; if (!zhVoice) loadVoices();
+    utter = new SpeechSynthesisUtterance(t); utter.lang = 'zh-CN'; if (zhVoice) utter.voice = zhVoice; utter.rate = rate; utter.volume = 1;
+    const btns = [...document.querySelectorAll(`[data-say="${CSS.escape(t)}"]`)];
+    utter.onstart = () => { clearTimeout(speakTimer); btns.forEach(b => b.classList.add('talking')); hideHint() };
+    utter.onend = utter.onerror = () => btns.forEach(b => b.classList.remove('talking'));
+    clearTimeout(speakTimer); speakTimer = setTimeout(showHint, 1800);
+    if (ss.paused) ss.resume();
+    if (ss.speaking || ss.pending) { ss.cancel(); const u = utter; setTimeout(() => { ss.speak(u) }, 80) } else ss.speak(utter);
+  } catch (e) { showHint() }
+}
+function showHint() { const s = document.querySelector('.spk'); if (!s || document.querySelector('.audiohint')) return; s.insertAdjacentHTML('afterend', '<p class="audiohint">¿No suena? Toca el altavoz. Si sigue sin oírse, sube el volumen y quita el modo silencio.</p>') }
+function hideHint() { document.querySelectorAll('.audiohint').forEach(x => x.remove()) }
 const canListen = () => !!zhVoice;
 
 // ================= nivel, racha, congelación =================
@@ -235,14 +260,14 @@ function step() {
   if (e.type === 'meaning') { const o = distract(e.w, 'es'); h += `<p class="q">${U.srs[e.w.h] || e.retry ? '¿Qué significa?' : '<span class="new">Nueva</span> ¿Qué significa?'}</p><div class="qcard">${rb(e.w.h, e.w.p)}${canListen() ? spk(e.w.h) : ''}</div><div class="opts">${o.map(x => `<button class="opt" data-v="${esc(x.es)}">${esc(x.es)}</button>`).join('')}</div>`; render(h); bindOpts(e, e.w.es) }
   else if (e.type === 'word') { const o = distract(e.w, 'h'); h += `<p class="q">¿Cómo se dice…?</p><div class="es-big">${esc(e.w.es)}</div><div class="opts">${o.map(x => `<button class="opt" data-v="${esc(x.h)}">${rb(x.h, x.p)}</button>`).join('')}</div>`; render(h); bindOpts(e, e.w.h) }
   else if (e.type === 'tone') { const o = toneOpts(e.w.p); h += `<p class="q">Elige los tonos correctos</p><div class="qcard"><span class="zh">${e.w.h}</span><p class="sub" style="margin:6px 0 0">${esc(e.w.es)}</p></div><div class="opts">${o.map(x => `<button class="opt center" data-v="${esc(x)}" style="font-size:22px">${esc(x)}</button>`).join('')}</div>`; render(h); bindOpts(e, e.w.p) }
-  else if (e.type === 'listen') { const o = distract(e.w, 'h'); h += `<p class="q">Escucha y elige</p><div class="center">${spk(e.w.h)}</div><div class="opts">${o.map(x => `<button class="opt" data-v="${esc(x.h)}">${rb(x.h, x.p)}</button>`).join('')}</div>`; render(h); bindOpts(e, e.w.h); setTimeout(() => say(e.w.h), 300) }
-  else if (e.type === 'tonelisten') { const o = toneOpts(e.w.p); h += `<p class="q">¿Qué tonos has oído?</p><div class="center">${spk(e.w.h)}</div><p class="sub center">${esc(e.w.es)}</p><div class="opts">${o.map(x => `<button class="opt center" data-v="${esc(x)}" style="font-size:22px">${esc(x)}</button>`).join('')}</div>`; render(h); bindOpts(e, e.w.p); setTimeout(() => say(e.w.h, .7), 300) }
+  else if (e.type === 'listen') { const o = distract(e.w, 'h'); h += `<p class="q">Escucha y elige</p><div class="center">${spk(e.w.h)}</div><div class="opts">${o.map(x => `<button class="opt" data-v="${esc(x.h)}">${rb(x.h, x.p)}</button>`).join('')}</div>`; render(h); bindOpts(e, e.w.h); say(e.w.h) }
+  else if (e.type === 'tonelisten') { const o = toneOpts(e.w.p); h += `<p class="q">¿Qué tonos has oído?</p><div class="center">${spk(e.w.h)}</div><p class="sub center">${esc(e.w.es)}</p><div class="opts">${o.map(x => `<button class="opt center" data-v="${esc(x)}" style="font-size:22px">${esc(x)}</button>`).join('')}</div>`; render(h); bindOpts(e, e.w.p); say(e.w.h, .7) }
   else if (e.type === 'cloze') clozeEx(h, e);
   else if (e.type === 'write') writeEx(h, e);
   else if (e.type === 'match') matchEx(h, e);
   else orderEx(h, e);
   $('#quit').onclick = () => { save(); home() };
-  app.querySelectorAll('[data-say]').forEach(b => b.onclick = () => say(b.dataset.say));
+  app.querySelectorAll('[data-say]').forEach(b => b.onclick = () => say(b.dataset.say, L && L.ex[L.i] && L.ex[L.i].type === 'tonelisten' ? .7 : .8));
 }
 function bindOpts(e, right) {
   app.querySelectorAll('.opt').forEach(b => b.onclick = () => {
