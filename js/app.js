@@ -72,7 +72,19 @@ function countUp(el, to, ms = 900) { if (!el) return; const t0 = performance.now
 
 // voz china del dispositivo (listening)
 let zhVoice = null;
-function loadVoices() { try { zhVoice = speechSynthesis.getVoices().find(v => /^zh(-|_)?(CN|Hans)?/i.test(v.lang)) || speechSynthesis.getVoices().find(v => /^zh/i.test(v.lang)) || null } catch (e) { } }
+// iOS anuncia voces "mejoradas/premium" que a veces no están descargadas: si se eligen, la frase
+// "suena" (se disparan los eventos) pero no sale audio. En iPhone/iPad dejamos que el sistema elija
+// su voz china por defecto (solo con lang = zh-CN), y en el resto evitamos esas voces.
+const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+let hasZh = false;
+function loadVoices() {
+  try {
+    const vs = speechSynthesis.getVoices();
+    hasZh = vs.some(v => /^zh/i.test(v.lang));
+    const ok = v => !/enhanced|premium|mejorad|siri|neural/i.test(v.name);
+    zhVoice = IOS ? null : (vs.find(v => /^zh[-_]CN$/i.test(v.lang) && v.localService && ok(v)) || vs.find(v => /^zh[-_]CN$/i.test(v.lang) && ok(v)) || vs.find(v => /^zh[-_](CN|Hans)/i.test(v.lang)) || null);
+  } catch (e) { }
+}
 try { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices } catch (e) { }
 // Audio en móvil: los navegadores solo dejan hablar justo después de un toque del usuario.
 // Por eso: (1) se "desbloquea" la voz con el primer toque, (2) el audio de cada ejercicio se lanza
@@ -100,7 +112,7 @@ function say(t, rate = .8) {
 }
 function showHint() { const s = document.querySelector('.spk'); if (!s || document.querySelector('.audiohint')) return; s.insertAdjacentHTML('afterend', '<p class="audiohint">¿No suena? Toca el altavoz. Si sigue sin oírse, sube el volumen y quita el modo silencio.</p>') }
 function hideHint() { document.querySelectorAll('.audiohint').forEach(x => x.remove()) }
-const canListen = () => !!zhVoice;
+const canListen = () => hasZh;
 
 // ================= nivel, racha, congelación =================
 const level = xp => { let n = 1; while (xp >= 50 * n * (n + 1)) n++; return n };
@@ -243,10 +255,10 @@ function settings() {
   render(`<div class="topbar"><h1>Ajustes</h1><button class="icon" id="back" aria-label="Volver">×</button></div>
   <div class="card"><b>${esc(U.name)}</b><p class="sub small">Código: ${esc(U.code)}. Úsalo junto a tu nombre para entrar desde otro dispositivo.</p></div>
   <div class="card"><b>Instalar en el móvil</b><p class="sub small">iPhone: en Safari, botón Compartir → «Añadir a pantalla de inicio». Android: en Chrome, menú ⋮ → «Instalar aplicación».</p></div>
-  <div class="card"><b>Audio</b><p class="sub small">${canListen() ? 'Tu dispositivo tiene voz en chino: los ejercicios de escucha están activados.' : 'Tu dispositivo no tiene voz en chino instalada, así que los ejercicios de escucha no aparecen. Puedes añadirla en los ajustes de voz/accesibilidad del sistema.'}</p></div>
+  <div class="card"><b>Audio</b><p class="sub small">${canListen() ? 'Tu dispositivo tiene voz en chino: los ejercicios de escucha están activados.' : 'Tu dispositivo no tiene voz en chino instalada, así que los ejercicios de escucha no aparecen. Puedes añadirla en los ajustes de voz/accesibilidad del sistema.'}</p>${canListen() ? `<button class="btn ghost" id="testv" data-say="你好">Probar sonido: ${rb('你好', 'nǐ hǎo')}</button><p class="sub small">${IOS ? 'En iPhone: si no suena, quita el modo silencio (interruptor lateral) y sube el volumen.' : 'Si no suena, sube el volumen multimedia.'}</p>` : ''}</div>
   <div class="card"><b>Privacidad</b><p class="sub small">Solo se guardan tu nombre, tu código y tu progreso, para que el ranking funcione y puedas entrar desde otro dispositivo. Sin email, sin anuncios y sin analíticas.</p></div>
   <button class="btn ghost" id="out">Cerrar sesión en este dispositivo</button>`);
-  $('#back').onclick = home; $('#out').onclick = () => { try { localStorage.removeItem(LS) } catch (e) { } uid = null; U = blank(); login() };
+  $('#back').onclick = home; const tv = $('#testv'); if (tv) tv.onclick = () => say('你好'); $('#out').onclick = () => { try { localStorage.removeItem(LS) } catch (e) { } uid = null; U = blank(); login() };
 }
 
 // ================= lección =================
