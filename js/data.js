@@ -145,7 +145,62 @@ export const TOPICS=[
 ["Cantidad",`多|duō|mucho
 少|shǎo|poco
 很多|hěn duō|muchos
-很少|hěn shǎo|pocos`]
+很少|hěn shǎo|pocos`],
+["Trabajo y estado",`想|xiǎng|querer (hacer algo); pensar
+工作|gōng zuò|trabajo; trabajar
+做|zuò|hacer
+忙|máng|ocupado
+太|tài|demasiado
+不太|bú tài|no muy, no mucho
+还|hái|todavía; además
+知道|zhī dào|saber (un dato)
+法语|Fǎ yǔ|francés (lengua)
+一点点|yì diǎn diǎn|un poquito
+独生女|dú shēng nǚ|hija única
+姓名|xìng míng|nombre y apellido
+性别|xìng bié|sexo
+年龄|nián líng|edad
+家庭|jiā tíng|familia, hogar
+关系|guān xi|relación
+共同点|gòng tóng diǎn|cosas en común`],
+["Fechas y tiempo",`年|nián|año
+月|yuè|mes; luna
+日|rì|día (en fechas escritas); sol
+号|hào|día del mes (hablado)
+天|tiān|día
+星期|xīng qī|semana
+周|zhōu|semana
+礼拜|lǐ bài|semana (coloquial)
+周末|zhōu mò|fin de semana
+星期一|xīng qī yī|lunes
+星期二|xīng qī èr|martes
+星期三|xīng qī sān|miércoles
+星期四|xīng qī sì|jueves
+星期五|xīng qī wǔ|viernes
+星期六|xīng qī liù|sábado
+星期天|xīng qī tiān|domingo
+星期日|xīng qī rì|domingo (más formal)
+前年|qián nián|hace dos años
+去年|qù nián|el año pasado
+明年|míng nián|el año que viene
+后年|hòu nián|dentro de dos años
+前天|qián tiān|anteayer
+昨天|zuó tiān|ayer
+今天|jīn tiān|hoy
+明天|míng tiān|mañana
+后天|hòu tiān|pasado mañana
+上|shàng|arriba; anterior
+下|xià|abajo; siguiente
+上个月|shàng ge yuè|el mes pasado
+这个月|zhè ge yuè|este mes
+下个月|xià ge yuè|el mes que viene
+上个星期|shàng ge xīng qī|la semana pasada
+这个星期|zhè ge xīng qī|esta semana
+下个星期|xià ge xīng qī|la semana que viene
+上周|shàng zhōu|la semana pasada
+下周|xià zhōu|la semana que viene
+生日|shēng rì|cumpleaños
+祝你生日快乐|zhù nǐ shēng rì kuài lè|¡feliz cumpleaños!`]
 ];
 
 // Frases: español || palabra:pinyin (espacios del pinyin como _)
@@ -177,4 +232,16 @@ Esta es la foto de mi familia.||这:zhè 是:shì 我:wǒ 家:jiā 的:de 照片
 ¿Quién es? — Es mi abuelo.||他:tā 是:shì 我:wǒ 爷爷:yé_ye
 Mi padre y mi madre son españoles.||我:wǒ 爸爸:bà_ba 和:hé 妈妈:mā_ma 都:dōu 是:shì 西班牙人:Xī_bān_yá_rén
 Tengo muchos amigos chinos.||我:wǒ 有:yǒu 很多:hěn_duō 中国:Zhōng_guó 朋友:péng_you
-¿Cuántos amigos chinos tienes?||你:nǐ 有:yǒu 几:jǐ 个:ge 中国:Zhōng_guó 朋友:péng_you`;
+¿Cuántos amigos chinos tienes?||你:nǐ 有:yǒu 几:jǐ 个:ge 中国:Zhōng_guó 朋友:péng_you
+¿Estás ocupado en el trabajo?||你:nǐ 工作:gōng_zuò 忙:máng 吗:ma
+Mi trabajo no es muy ajetreado.||我:wǒ 工作:gōng_zuò 不太:bú_tài 忙:máng
+¿A qué te dedicas?||你:nǐ 做:zuò 什么:shén_me 工作:gōng_zuò
+Todavía eres estudiante.||你:nǐ 还:hái 是:shì 学生:xué_sheng
+¿Quieres ser profesor?||你:nǐ 想:xiǎng 做:zuò 老师:lǎo_shī 吗:ma
+Perdona, yo tampoco lo sé.||不好意思:bù_hǎo_yì_si 我:wǒ 也:yě 不:bù 知道:zhī_dào
+¿A qué día estamos?||今天:jīn_tiān 几:jǐ 号:hào
+¿Qué día de la semana es hoy?||今天:jīn_tiān 星期:xīng_qī 几:jǐ
+Hoy es viernes.||今天:jīn_tiān 是:shì 星期五:xīng_qī_wǔ
+¿En qué año estamos?||今年:jīn_nián 哪:nǎ 年:nián
+Últimamente estoy demasiado ocupado.||我:wǒ 最近:zuì_jìn 太:tài 忙:máng 了:le
+¡Feliz cumpleaños!||祝你生日快乐:zhù_nǐ_shēng_rì_kuài_lè`;

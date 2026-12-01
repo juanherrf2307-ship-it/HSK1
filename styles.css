@@ -156,3 +156,6 @@ input{font:inherit;font-size:18px;width:100%;min-height:54px;padding:10px 16px;b
 .curio rt{color:#0e9a65}
 .toast small{opacity:.75;font-weight:700}
 .tag.center{text-align:center}
+/* caracteres dentro de texto pequeño: más grandes para que el pinyin no se amontone */
+.know .zh,.curio .zh,.osub .zh,.ans .zh,.bubble .zh{font-size:1.45em}
+.know ruby,.curio ruby,.osub ruby,.ans ruby,.bubble ruby{margin:0 .06em}

@@ -15,7 +15,12 @@ export const TIPS = [
   `En los números de teléfono el 1 se lee <b>yāo</b>, no yī, para no confundirlo con el 7 ({七|qī}). 639 514 se dice liù sān jiǔ wǔ yāo sì.`,
   `{哥哥|gē ge} y {姐姐|jiě jie} son mayores que tú; {弟弟|dì di} y {妹妹|mèi mei}, menores. En chino no existe una palabra suelta para «hermano»: siempre dices si es mayor o menor.`,
   `{爷爷|yé ye} y {奶奶|nǎi nai} son los abuelos por parte de padre; {外公|wài gōng} y {外婆|wài pó}, por parte de madre. {外|wài} significa «fuera».`,
-  `La palabra interrogativa va en el mismo sitio que la respuesta: {你是谁|nǐ shì shéi}？ → {我是胡安|wǒ shì Hú ān}。 No hay que cambiar el orden de la frase como en español.`
+  `La palabra interrogativa va en el mismo sitio que la respuesta: {你是谁|nǐ shì shéi}？ → {我是胡安|wǒ shì Hú ān}。 No hay que cambiar el orden de la frase como en español.`,
+  `{明月|míng yuè} no significa «el mes que viene»: es «luna brillante». El mes que viene es {下个月|xià ge yuè}. {明|míng} sí funciona con año y día: {明年|míng nián}, {明天|míng tiān}.`,
+  `{年|nián} y {天|tiān} no llevan medidor: {一年|yì nián}, {一天|yì tiān}. En cambio {月|yuè} y {星期|xīng qī} necesitan {个|ge} para contar: {一个月|yí ge yuè}, {一个星期|yí ge xīng qī}.`,
+  `{号|hào} se usa al hablar y {日|rì} al escribir: dices {今天二十三号|jīn tiān èr shí sān hào}, pero en un documento pondrás 23日.`,
+  `{都不|dōu bù} significa «ninguno»: {他们都不是西班牙人|tā men dōu bú shì Xī bān yá rén} (ninguno es español). {不都|bù dōu} significa «no todos»: {他们不都是西班牙人|tā men bù dōu shì Xī bān yá rén} (no todos lo son).`,
+  `Para los años y los días se usa {前|qián}, {去|qù}/{昨|zuó}, {今|jīn}, {明|míng}, {后|hòu}: {去年|qù nián}, {昨天|zuó tiān}. Para meses y semanas se usa {上|shàng}, {这|zhè}, {下|xià}: {上个月|shàng ge yuè}, {下个星期|xià ge xīng qī}.`
 ];
 
 export const CURIOS = [

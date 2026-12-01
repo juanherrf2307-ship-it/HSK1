@@ -21,8 +21,8 @@ const DAILY_CAP = 30, FREEZES = 2;
 // ================= datos =================
 const W = []; TOPICS.forEach(([name, txt], ti) => txt.split('\n').forEach(l => { const [h, p, es] = l.split('|'); if (h && !W.some(w => w.h === h)) W.push({ h, p, es, t: ti }) }));
 const S = SENT.split('\n').filter(Boolean).map(l => { const [es, t] = l.split('||'); return { es, toks: t.split(' ').map(x => { const [h, p] = x.split(':'); return { h, p: p.replace(/_/g, ' ') } }) } });
-const COLS = ['#16c784', '#3fb5ff', '#ff6f61', '#ffc23a', '#ff5d9e', '#2fd3c4', '#7bd34f', '#ff9447', '#4f8cff', '#f36fb4', '#18b6a0', '#ffb020'];
-const SHORT = ['Saludos', 'Clase', 'Pronombres', 'Nombre', 'Países', 'Idiomas', 'Personas', 'Números', 'Edad', 'Familia', 'Miembros', 'Cantidad'];
+const COLS = ['#16c784', '#3fb5ff', '#ff6f61', '#ffc23a', '#ff5d9e', '#2fd3c4', '#7bd34f', '#ff9447', '#4f8cff', '#f36fb4', '#18b6a0', '#ffb020', '#e8642c', '#3fb5ff'];
+const SHORT = ['Saludos', 'Clase', 'Pronombres', 'Nombre', 'Países', 'Idiomas', 'Personas', 'Números', 'Edad', 'Familia', 'Miembros', 'Cantidad', 'Trabajo', 'Fechas'];
 
 // ================= estado y nube =================
 const blank = () => ({ name: '', nameNorm: '', code: '', srs: {}, xp: 0, streak: 0, best: 0, last: '', days: [], ice: [], freezeWeek: '', freezeUsed: 0, weekly: {}, reviewsDay: '', reviews: 0, lessons: 0, upd: 0 });
